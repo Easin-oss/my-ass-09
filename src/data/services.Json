@@ -1,0 +1,80 @@
+[
+  {
+    "serviceId": 1,
+    "serviceName": "Winter Coat Fitting for Dogs",
+    "providerName": "PawCare Studio",
+    "providerEmail": "info@pawcare.com",
+    "price": 25,
+    "rating": 4.9,
+    "slotsAvailable": 4,
+    "description": "Custom coat fitting and warm outfit options to keep your dog comfortable in the cold. Our experts will measure your pet and recommend the perfect winter wardrobe.",
+    "image": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=500&h=300&fit=crop",
+    "category": "Clothing",
+    "duration": "1 hour"
+  },
+  {
+    "serviceId": 2,
+    "serviceName": "Winter Grooming & Paw Treatment",
+    "providerName": "CozyPets Grooming",
+    "providerEmail": "hello@cozypets.com",
+    "price": 30,
+    "rating": 4.8,
+    "slotsAvailable": 3,
+    "description": "Professional grooming with moisturizing paw balm and winter-safe shampoo. Includes nail trimming and ear cleaning.",
+    "image": "https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=500&h=300&fit=crop",
+    "category": "Grooming",
+    "duration": "2 hours"
+  },
+  {
+    "serviceId": 3,
+    "serviceName": "Heated Pet Bed Installation",
+    "providerName": "WarmNest Pets",
+    "providerEmail": "service@warmnest.com",
+    "price": 45,
+    "rating": 4.7,
+    "slotsAvailable": 5,
+    "description": "Installation of safe, heated beds to keep your pets warm during winter nights. We ensure proper electrical safety and comfort.",
+    "image": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=500&h=300&fit=crop",
+    "category": "Comfort",
+    "duration": "45 minutes"
+  },
+  {
+    "serviceId": 4,
+    "serviceName": "Winter Nutrition Consultation",
+    "providerName": "PetWell Experts",
+    "providerEmail": "consult@petwell.com",
+    "price": 35,
+    "rating": 4.9,
+    "slotsAvailable": 6,
+    "description": "Diet planning and nutrition advice for maintaining pet health in cold weather. Custom meal plans for winter months.",
+    "image": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=500&h=300&fit=crop",
+    "category": "Health",
+    "duration": "1 hour"
+  },
+  {
+    "serviceId": 5,
+    "serviceName": "Indoor Exercise Setup",
+    "providerName": "ActivePaws Gym",
+    "providerEmail": "play@activepaws.com",
+    "price": 40,
+    "rating": 4.6,
+    "slotsAvailable": 2,
+    "description": "Create indoor exercise routines and setups for pets during extreme cold. Includes obstacle course design and training.",
+    "image": "https://images.unsplash.com/photo-1559135047-67f993848c91?w=500&h=300&fit=crop",
+    "category": "Fitness",
+    "duration": "1.5 hours"
+  },
+  {
+    "serviceId": 6,
+    "serviceName": "Emergency Winter Care",
+    "providerName": "PetGuard Emergency",
+    "providerEmail": "emergency@petguard.com",
+    "price": 60,
+    "rating": 5.0,
+    "slotsAvailable": 1,
+    "description": "24/7 emergency care services for winter-related pet health issues. Immediate response for hypothermia and frostbite.",
+    "image": "https://images.unsplash.com/photo-1579202678258-3d9e9d64441e?w=500&h=300&fit=crop",
+    "category": "Emergency",
+    "duration": "Varies"
+  }
+]

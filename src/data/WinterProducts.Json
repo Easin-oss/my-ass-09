@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Heated Pet Bed",
+    "category": "Comfort",
+    "price": 49.99,
+    "description": "Self-warming bed with adjustable temperature control for ultimate winter comfort.",
+    "image": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400&h=300&fit=crop",
+    "features": ["Adjustable temperature", "Waterproof cover", "Energy efficient"]
+  },
+  {
+    "id": 2,
+    "name": "Winter Dog Coat",
+    "category": "Clothing",
+    "price": 34.99,
+    "description": "Waterproof and insulated coat to keep your dog warm during winter walks.",
+    "image": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=300&fit=crop",
+    "features": ["Waterproof", "Fleece lining", "Reflective strips"]
+  },
+  {
+    "id": 3,
+    "name": "Paw Protector Boots",
+    "category": "Footwear",
+    "price": 24.99,
+    "description": "Durable boots to protect paws from ice, salt, and cold surfaces.",
+    "image": "https://images.unsplash.com/photo-1544561366-554993664cf0?w=400&h=300&fit=crop",
+    "features": ["Non-slip soles", "Waterproof", "Easy to wear"]
+  },
+  {
+    "id": 4,
+    "name": "Heated Water Bowl",
+    "category": "Feeding",
+    "price": 29.99,
+    "description": "Prevents water from freezing in cold temperatures with automatic temperature control.",
+    "image": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=400&h=300&fit=crop",
+    "features": ["Auto temperature control", "Stainless steel", "Energy saving"]
+  }
+]

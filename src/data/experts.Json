@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Dr. Sarah Johnson",
+    "specialty": "Winter Pet Care Specialist",
+    "experience": "12 years",
+    "description": "Specialized in cold weather pet health and safety with extensive experience in winter pet care.",
+    "image": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&h=300&fit=crop&crop=face",
+    "education": "DVM, Cornell University"
+  },
+  {
+    "id": 2,
+    "name": "Dr. Mike Chen",
+    "specialty": "Veterinary Dermatology",
+    "experience": "8 years",
+    "description": "Expert in skin and coat care during winter months, focusing on dry skin prevention and treatment.",
+    "image": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&h=300&fit=crop&crop=face",
+    "education": "DVM, University of California"
+  },
+  {
+    "id": 3,
+    "name": "Dr. Emily Rodriguez",
+    "specialty": "Pet Nutrition Expert",
+    "experience": "10 years",
+    "description": "Specializes in winter nutrition plans and dietary adjustments for pets in cold climates.",
+    "image": "https://images.unsplash.com/photo-1594824694996-f882b5d4c95b?w=300&h=300&fit=crop&crop=face",
+    "education": "DVM, Texas A&M University"
+  },
+  {
+    "id": 4,
+    "name": "Dr. James Wilson",
+    "specialty": "Emergency Winter Care",
+    "experience": "15 years",
+    "description": "Expert in emergency care for winter-related pet health issues and hypothermia treatment.",
+    "image": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=300&h=300&fit=crop&crop=face",
+    "education": "DVM, Ohio State University"
+  }
+]
