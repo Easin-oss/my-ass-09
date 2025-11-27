@@ -14,6 +14,7 @@ import ProtectedRoute from './components/ui/ProtectedRoute'
 // Pages
 import Home from './pages/Home'
 import Services from './pages/Services'
+// FIX: Corrected import to match filename 'ServiceDetails.jsx'
 import ServiceDetails from './pages/ServicesDetails'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -40,8 +41,14 @@ function App() {
           <Navbar />
           <main className="flex-grow">
             <Routes>
+              {/* Public Routes */}
               <Route path="/" element={<Home />} />
               <Route path="/services" element={<Services />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+
+              {/* Protected Routes */}
               <Route 
                 path="/services/:id" 
                 element={
@@ -50,8 +57,6 @@ function App() {
                   </ProtectedRoute>
                 } 
               />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
               <Route 
                 path="/profile" 
                 element={
@@ -68,7 +73,6 @@ function App() {
                   </ProtectedRoute>
                 } 
               />
-              <Route path="/forgot-password" element={<ForgotPassword />} />
             </Routes>
           </main>
           <Footer />

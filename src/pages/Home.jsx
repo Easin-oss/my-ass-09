@@ -1,9 +1,9 @@
-import React from 'react'
-import HeroSlider from '../components/sections/HeroSlider'
-import ServicesSection from '../components/sections/ServicesSection'
-import WinterTips from '../components/sections/WinterTips'
-import ExpertVets from '../components/sections/ExpertVets'
-import WinterProducts from '../components/sections/WinterProducts'
+import React from 'react';
+import HeroSlider from '../components/sections/HeroSlider';
+import ServicesSection from '../components/sections/ServicesSection';
+import WinterTips from '../components/sections/WinterTips';
+import ExpertVets from '../components/sections/ExpertVets';
+import WinterProducts from '../components/sections/WinterProducts';
 
 const Home = () => {
   return (
@@ -49,7 +49,7 @@ const Home = () => {
         </div>
       </section>
     </div>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;

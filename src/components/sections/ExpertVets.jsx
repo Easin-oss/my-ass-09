@@ -1,5 +1,5 @@
 import React from 'react'
-import expertsData from '../../../data/experts.json'
+import expertsData from '../../data/experts.json'
 
 const ExpertVets = () => {
   return (

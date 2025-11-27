@@ -1,5 +1,5 @@
-import React from 'react'
-import winterProductsData from '../../../data/winterProducts.json'
+import React from 'react';
+import winterProductsData from '../../data/WinterProducts.json';
 
 const WinterProducts = () => {
   return (
@@ -15,7 +15,7 @@ const WinterProducts = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {winterProductsData.map((product, index) => (
+          {winterProductsData?.map((product, index) => (
             <div 
               key={product.id}
               className="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 text-center hover:bg-opacity-20 transition-all duration-300 hover:scale-105"
@@ -30,8 +30,10 @@ const WinterProducts = () => {
               <h3 className="font-semibold text-lg mb-2">{product.name}</h3>
               <p className="text-blue-200 font-bold text-xl mb-3">${product.price}</p>
               <p className="text-sm opacity-90 mb-4 line-clamp-2">{product.description}</p>
+              
               <div className="space-y-1">
-                {product.features.map((feature, idx) => (
+                {/* FIX: Added optional chaining here to prevent crash if features are missing */}
+                {product.features?.map((feature, idx) => (
                   <span 
                     key={idx}
                     className="block text-xs bg-white bg-opacity-20 rounded px-2 py-1"
@@ -51,7 +53,7 @@ const WinterProducts = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default WinterProducts
+export default WinterProducts;

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { CONTACT_INFO, SOCIAL_LINKS } from '../../../utils/constants'
+import { CONTACT_INFO, SOCIAL_LINKS } from '../../utils/constants'
 
 const Footer = () => {
   return (

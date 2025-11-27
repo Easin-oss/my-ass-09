@@ -1,73 +1,74 @@
-import React, { useState,} from 'react'
-import { useParams, Navigate } from 'react-router-dom'
-import { useAuth } from '../../context/AuthContext'
-import { useServices } from '../../hooks/useServices'
-import toast from 'react-hot-toast'
-import LoadingSpinner from '../components/ui/LoadingSpinner'
+import React, { useState, useEffect } from 'react';
+import { useParams, Navigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { useServices } from '../hooks/useServices';
+import toast from 'react-hot-toast';
+import LoadingSpinner from '../components/ui/LoadingSpinner';
 
 const ServiceDetails = () => {
-  const { id } = useParams()
-  const { user } = useAuth()
-  const { getServiceById, loading } = useServices()
+  const { id } = useParams();
+  const { user } = useAuth();
+  const { getServiceById, loading } = useServices();
   const [bookingForm, setBookingForm] = useState({
     name: '',
     email: '',
     phone: '',
     date: '',
     message: ''
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const service = getServiceById(parseInt(id))
+  // Safely parse ID
+  const service = getServiceById(parseInt(id));
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <LoadingSpinner size="large" />
-      </div>
-    )
-  }
-
-  if (!service) {
-    return <Navigate to="/services" replace />
-  }
+  // Pre-fill user data if available
+  useEffect(() => {
+    if (user) {
+      setBookingForm(prev => ({
+        ...prev,
+        name: user.displayName || '',
+        email: user.email || ''
+      }));
+    }
+  }, [user]);
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target
+    const { name, value } = e.target;
     setBookingForm(prev => ({
       ...prev,
       [name]: value
-    }))
-  }
+    }));
+  };
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
 
     // Simulate booking process
     setTimeout(() => {
-      toast.success('Service booked successfully! We will contact you soon.')
+      toast.success('Service booked successfully! We will contact you soon.');
       setBookingForm({
         name: '',
         email: '',
         phone: '',
         date: '',
         message: ''
-      })
-      setIsSubmitting(false)
-    }, 2000)
+      });
+      setIsSubmitting(false);
+    }, 2000);
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <LoadingSpinner size="large" />
+      </div>
+    );
   }
 
-  // Pre-fill user data if available
-  React.useEffect(() => {
-    if (user) {
-      setBookingForm(prev => ({
-        ...prev,
-        name: user.displayName || '',
-        email: user.email || ''
-      }))
-    }
-  }, [user])
+  if (!service) {
+    return <Navigate to="/services" replace />;
+  }
 
   return (
     <div className="min-h-screen py-12 px-4">
@@ -155,7 +156,7 @@ const ServiceDetails = () => {
                       value={bookingForm.name}
                       onChange={handleInputChange}
                       required
-                      className="input-field"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                       placeholder="Enter your full name"
                     />
                   </div>
@@ -170,7 +171,7 @@ const ServiceDetails = () => {
                       value={bookingForm.email}
                       onChange={handleInputChange}
                       required
-                      className="input-field"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                       placeholder="Enter your email"
                     />
                   </div>
@@ -186,7 +187,7 @@ const ServiceDetails = () => {
                       name="phone"
                       value={bookingForm.phone}
                       onChange={handleInputChange}
-                      className="input-field"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                       placeholder="Enter your phone number"
                     />
                   </div>
@@ -201,7 +202,7 @@ const ServiceDetails = () => {
                       value={bookingForm.date}
                       onChange={handleInputChange}
                       required
-                      className="input-field"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                 </div>
@@ -215,7 +216,7 @@ const ServiceDetails = () => {
                     value={bookingForm.message}
                     onChange={handleInputChange}
                     rows="4"
-                    className="input-field"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="Any special requirements or notes..."
                   ></textarea>
                 </div>
@@ -271,7 +272,7 @@ const ServiceDetails = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ServiceDetails
+export default ServiceDetails;

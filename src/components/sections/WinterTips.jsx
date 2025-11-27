@@ -1,5 +1,5 @@
 import React from 'react'
-import winterTipsData from '../../../data/winterTips.json'
+import winterTipsData from '../../data/WinterTips.json'
 
 const WinterTips = () => {
   return (

@@ -11,9 +11,14 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 }
 
+// Safety check to ensure env variables are loaded
+if (!firebaseConfig.apiKey) {
+  console.error('Firebase config is missing! Check your .env file.')
+}
+
 // Initialize Firebase
 const app = initializeApp(firebaseConfig)
 
-// Initialize Firebase Authentication and get a reference to the service
+// Initialize Firebase Authentication
 export const auth = getAuth(app)
 export default app

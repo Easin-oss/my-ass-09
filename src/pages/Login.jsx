@@ -1,82 +1,82 @@
-import React, { useState, useEffect } from 'react'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { useAuth } from '../../context/AuthContext'
-import PasswordInput from '../components/ui/PasswordInput'
-import { validateEmail } from '../../utils/validation'
-import toast from 'react-hot-toast'
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import PasswordInput from '../components/ui/PasswordInput';
+import { validateEmail } from '../utils/validation';
+import toast from 'react-hot-toast';
 
 const Login = () => {
   const [formData, setFormData] = useState({
     email: '',
     password: ''
-  })
-  const [loading, setLoading] = useState(false)
+  });
+  const [loading, setLoading] = useState(false);
   
-  const { login, googleSignIn } = useAuth()
-  const navigate = useNavigate()
-  const location = useLocation()
+  const { login, googleSignIn } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const from = location.state?.from?.pathname || '/'
+  // Redirect to the page they tried to visit, or home
+  const from = location.state?.from?.pathname || '/';
 
   useEffect(() => {
     // Pre-fill email if coming from forgot password
-    const savedEmail = localStorage.getItem('forgotPasswordEmail')
+    const savedEmail = localStorage.getItem('forgotPasswordEmail');
     if (savedEmail) {
-      setFormData(prev => ({ ...prev, email: savedEmail }))
-      localStorage.removeItem('forgotPasswordEmail')
+      setFormData(prev => ({ ...prev, email: savedEmail }));
+      localStorage.removeItem('forgotPasswordEmail');
     }
-  }, [])
+  }, []);
 
   const handleChange = (e) => {
-    const { name, value } = e.target
+    const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: value
-    }))
-  }
+    }));
+  };
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
     
     if (!formData.email || !formData.password) {
-      toast.error('Please fill in all fields')
-      return
+      toast.error('Please fill in all fields');
+      return;
     }
 
     if (!validateEmail(formData.email)) {
-      toast.error('Please enter a valid email address')
-      return
+      toast.error('Please enter a valid email address');
+      return;
     }
 
-    setLoading(true)
+    setLoading(true);
     try {
-      await login(formData.email, formData.password)
-      toast.success('Logged in successfully!')
-      navigate(from, { replace: true })
+      await login(formData.email, formData.password);
+      // Success toast is handled in AuthContext, but adding one here is fine too
+      navigate(from, { replace: true });
     } catch (error) {
-      console.error('Login error:', error)
-      toast.error('Failed to log in: ' + error.message)
+      console.error('Login error:', error);
+      // Error toast is handled in AuthContext
+    } finally {
+      setLoading(false);
     }
-    setLoading(false)
-  }
+  };
 
   const handleGoogleSignIn = async () => {
     try {
-      await googleSignIn()
-      toast.success('Logged in with Google successfully!')
-      navigate(from, { replace: true })
+      await googleSignIn();
+      navigate(from, { replace: true });
     } catch (error) {
-      console.error('Google sign-in error:', error)
-      toast.error('Google sign-in failed: ' + error.message)
+      console.error('Google sign-in error:', error);
     }
-  }
+  };
 
   const handleForgotPassword = () => {
     if (formData.email) {
-      localStorage.setItem('forgotPasswordEmail', formData.email)
+      localStorage.setItem('forgotPasswordEmail', formData.email);
     }
-    navigate('/forgot-password')
-  }
+    navigate('/forgot-password');
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
@@ -109,7 +109,7 @@ const Login = () => {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="input-field"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
                 placeholder="Enter your email"
               />
             </div>
@@ -140,7 +140,7 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-500 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 transition-colors duration-200"
+              className="w-full bg-blue-500 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 transition-colors duration-200"
             >
               {loading ? (
                 <span className="flex items-center justify-center">
@@ -191,7 +191,7 @@ const Login = () => {
         </form>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

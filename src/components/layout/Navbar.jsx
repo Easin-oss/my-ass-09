@@ -4,18 +4,21 @@ import { useAuth } from '../../context/AuthContext';
 import toast from 'react-hot-toast';
 
 const Navbar = () => {
-  const { user, logout } = useAuth();
+  // Safe destructuring in case Context is undefined
+  const { user, logout } = useAuth() || {}; 
   const location = useLocation();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleLogout = async () => {
     try {
-      await logout();
+      if (logout) await logout();
       toast.success('Logged out successfully!');
       navigate('/');
+      setIsMenuOpen(false);
     } catch (error) {
       toast.error('Failed to log out');
+      console.error(error);
     }
   };
 
@@ -105,7 +108,7 @@ const Navbar = () => {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <svg className="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
             </svg>
           </button>
         </div>
@@ -150,10 +153,7 @@ const Navbar = () => {
                       <span className="text-gray-700 font-medium">{user.displayName || 'User'}</span>
                     </div>
                     <button 
-                      onClick={() => {
-                        handleLogout();
-                        setIsMenuOpen(false);
-                      }}
+                      onClick={handleLogout}
                       className="text-red-500 text-left px-4 py-2 rounded-lg hover:bg-red-50 font-medium"
                     >
                       Logout
